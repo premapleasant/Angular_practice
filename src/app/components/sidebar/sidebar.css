@@ -1,0 +1,17 @@
+.sidebar {
+  width: 200px;
+  height: 100vh;
+  background: #f4f4f4;
+  padding-top: 20px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px;
+  color: #333;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  background: #ddd;
+}

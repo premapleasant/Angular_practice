@@ -1,0 +1,61 @@
+<div class="container">
+  <h2>📝 Create Account</h2>
+
+  <form (ngSubmit)="register()" #form="ngForm">
+
+    <!-- Name -->
+    <input 
+      type="text" 
+      [(ngModel)]="user.name" 
+      name="name" 
+      required 
+      placeholder="Enter your name"
+      #name="ngModel"
+    >
+    <small *ngIf="name.invalid && name.touched" style="color:red">
+      Name is required
+    </small>
+
+    <!-- Email -->
+    <input 
+      type="email" 
+      [(ngModel)]="user.email" 
+      name="email" 
+      required 
+      placeholder="Enter your email"
+      #email="ngModel"
+    >
+    <small *ngIf="email.invalid && email.touched" style="color:red">
+      Valid email is required
+    </small>
+
+    <!-- Password -->
+    <input 
+      type="password" 
+      [(ngModel)]="user.password" 
+      name="password" 
+      required 
+      minlength="6"
+      placeholder="Enter your password"
+      #password="ngModel"
+    >
+    <small *ngIf="password.invalid && password.touched" style="color:red">
+      Password must be at least 6 characters
+    </small>
+
+    <!-- Button -->
+    <button type="submit" [disabled]="form.invalid">
+      Register
+    </button>
+
+  </form>
+
+  <!-- Global Error -->
+  <p *ngIf="error" style="color:red">{{ error }}</p>
+
+  <!-- Redirect -->
+  <p>
+    Already have an account? 
+    <a routerLink="/">Login</a>
+  </p>
+</div>

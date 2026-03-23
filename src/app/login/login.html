@@ -1,0 +1,52 @@
+<div class="container">
+  <h2>🔐 Login</h2>
+
+  <form (ngSubmit)="login()" #form="ngForm">
+
+    <!-- Email -->
+    <div class="input-group">
+      <input 
+        type="email"
+        [(ngModel)]="user.email" 
+        name="email"
+        required
+        placeholder="Enter your email"
+        #email="ngModel"
+      />
+      <small *ngIf="email.invalid && email.touched">
+        Valid email is required
+      </small>
+    </div>
+
+    <!-- Password -->
+    <div class="input-group">
+      <input 
+        type="password"
+        [(ngModel)]="user.password" 
+        name="password"
+        required
+        minlength="6"
+        placeholder="Enter your password"
+        #password="ngModel"
+      />
+      <small *ngIf="password.invalid && password.touched">
+        Password must be at least 6 characters
+      </small>
+    </div>
+
+    <!-- Button -->
+    <button type="submit" [disabled]="form.invalid">
+      Login
+    </button>
+
+  </form>
+
+  <!-- Global Error -->
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <!-- Redirect -->
+  <p class="link">
+    Don't have an account?
+    <a routerLink="/register">Register</a>
+  </p>
+</div>

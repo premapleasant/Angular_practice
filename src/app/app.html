@@ -1,0 +1,19 @@
+<!-- If logged in -->
+<div *ngIf="isLoggedIn(); else authPages">
+
+  <app-navbar></app-navbar>
+
+  <div class="main">
+    <app-sidebar></app-sidebar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>
+
+<!-- If NOT logged in -->
+<ng-template #authPages>
+  <router-outlet></router-outlet>
+</ng-template>
